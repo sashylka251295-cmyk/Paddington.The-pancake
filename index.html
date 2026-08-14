@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#261207">
+  <title>Paddington Helpers — Mystery Boxes & Secret Clues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="physical mini back-btn" type="button" hidden><span class="arrow">‹</span> Back to Academy</button>
+    <button class="physical mini clue-shortcut" type="button">Teacher: Clues</button>
+    <button class="physical mini reset-all" type="button">Start Again</button>
+    <button class="physical mini sound-toggle" type="button" aria-pressed="true"><span class="sound-icon">◖))</span> Sound On</button>
+  </header>
+
+  <main>
+    <section id="academy" class="screen active" aria-labelledby="academy-title">
+      <div class="title-plaque">
+        <div class="crest" aria-hidden="true">P</div>
+        <p>Paddington Helpers</p>
+        <h1 id="academy-title">Mystery Boxes <span>&amp;</span> Secret Clues</h1>
+      </div>
+      <div class="academy-grid" aria-label="Choose an academy lesson">
+        <button class="academy-card navy" data-open="words">
+          <span class="number">1</span><span class="card-title">Secret<br>Words</span>
+          <span class="sprite art art-letters" aria-hidden="true"></span>
+          <span class="card-copy">Unscramble hidden words and light the keys.</span><span class="play">Play</span>
+        </button>
+        <button class="academy-card red" data-open="boxes">
+          <span class="number">2</span><span class="card-title">Mystery<br>Boxes</span>
+          <span class="sprite art art-box" aria-hidden="true"></span>
+          <span class="card-copy">Match pictures and words inside six mystery boxes.</span><span class="play">Play</span>
+        </button>
+        <button class="academy-card navy" data-open="vocab">
+          <span class="number">3</span><span class="card-title">Vocabulary<br>Challenge</span>
+          <span class="sprite art art-cards" aria-hidden="true"></span>
+          <span class="card-copy">Fill each gap, then reveal the hidden answer.</span><span class="play">Play</span>
+        </button>
+        <button class="academy-card red" data-open="remember">
+          <span class="number">4</span><span class="card-title">Remember<br>the Clues</span>
+          <span class="sprite art art-clues" aria-hidden="true"></span>
+          <span class="card-copy">Look carefully, remember, then reveal.</span><span class="play">Play</span>
+        </button>
+        <button class="academy-card navy" data-open="chest">
+          <span class="number">5</span><span class="card-title">Mystery<br>Chest</span>
+          <span class="sprite art art-chest" aria-hidden="true"></span>
+          <span class="card-copy">Put four secret clues in the correct order.</span><span class="play">Play</span>
+        </button>
+        <button class="academy-card red locked" data-locked="true">
+          <span class="number">6</span><span class="card-title">Final<br>Surprise</span>
+          <span class="sprite art art-jewel" aria-hidden="true"></span>
+          <span class="card-copy">A sparkling secret waits for another lesson.</span><span class="play"><span class="lock-mark">◆</span> Locked</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="words" class="screen game-screen" aria-labelledby="words-title">
+      <div class="parchment-panel">
+        <div class="section-heading"><span class="eyebrow">Lesson One</span><h2 id="words-title">Secret Words</h2><p>Put the letters back in order. Every three correct answers light a golden key.</p></div>
+        <div class="keys" aria-label="Key progress">
+          <span class="key" data-key="0">◆</span><span class="key" data-key="1">◆</span><span class="key" data-key="2">◆</span><span class="key" data-key="3">◆</span>
+        </div>
+        <div class="word-workbench">
+          <div class="word-count"><span id="word-number">Word 1 of 12</span><span id="word-score">0 solved</span></div>
+          <div id="scramble" class="scramble">R M R O W B N</div>
+          <label for="word-answer">What secret word is hiding here?</label>
+          <input id="word-answer" type="text" autocomplete="off" placeholder="Type your answer…">
+          <div class="actions"><button id="check-word" class="physical">Check Answer</button><button id="reveal-word" class="physical secondary">Reveal Word</button></div>
+          <div id="word-feedback" class="feedback" aria-live="polite">Take a careful look at the letters.</div>
+          <div id="creator-stage" class="creator-stage" hidden>
+            <p>One more mystery: <strong>Who created this word?</strong></p>
+            <button id="reveal-creator" class="physical teacher">Teacher: Reveal Creator</button>
+            <div id="creator-answer" class="creator-answer" hidden></div>
+            <button id="next-word" class="physical secondary" hidden>Next Secret Word</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boxes" class="screen game-screen" aria-labelledby="boxes-title">
+      <div class="parchment-panel wide">
+        <div class="section-heading"><span class="eyebrow">Lesson Two</span><h2 id="boxes-title">Mystery Boxes</h2><p>Open a box, match every picture to its word, then answer the speaking questions.</p></div>
+        <div id="box-grid" class="box-grid"></div>
+      </div>
+    </section>
+
+    <section id="vocab" class="screen game-screen" aria-labelledby="vocab-title">
+      <div class="parchment-panel challenge-room">
+        <div class="section-heading"><span class="eyebrow">Lesson Three</span><h2 id="vocab-title">Fill in the Gaps</h2><p>Read the sentence and write the missing word in your notebook. Then the teacher clicks the card to reveal the answer.</p></div>
+        <div class="challenge-stage">
+          <button id="draw-card" class="card-deck" aria-label="Draw a challenge card"><span class="sprite art-cards"></span><span>Draw a Card</span></button>
+          <article id="challenge-card" class="challenge-card" aria-live="polite" tabindex="0"><span class="small">Ready?</span><h3>Your next sentence is waiting…</h3><p>Tap the deck to begin.</p></article>
+        </div>
+        <div id="deck-count" class="deck-count">8 cards in the deck</div>
+      </div>
+    </section>
+
+    <section id="remember" class="screen game-screen" aria-labelledby="remember-title">
+      <div class="parchment-panel memory-room">
+        <div class="section-heading"><span class="eyebrow">Teacher's Clue Room</span><h2 id="remember-title">Remember the Clues</h2></div>
+        <div id="memory-intro" class="memory-intro">
+          <p>Paddington left four clues in his letters this week.</p><h3>Can you remember them?</h3><div class="equation">4 Clues <span>=</span> 1 Key</div>
+        </div>
+        <div id="memory-clues" class="memory-slots" aria-label="Four hidden clue slots"></div>
+        <div class="memory-controls">
+          <button id="reveal-clues" class="physical teacher">Teacher: Reveal One Correct Clue</button>
+          <button id="go-to-chest" class="physical secondary" hidden>Arrange Clues &amp; Open the Chest</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="chest" class="screen game-screen" aria-labelledby="chest-title">
+      <div class="parchment-panel wide chest-room">
+        <div class="section-heading"><span class="eyebrow">Lesson Five</span><h2 id="chest-title">The Mystery Chest</h2><p>Select a clue, then choose its place in the lock.</p></div>
+        <div class="chest-stage">
+          <div id="big-chest" class="sprite big-chest" aria-label="Locked wooden chest"></div>
+          <div id="lock-slots" class="lock-slots" aria-label="Four clue lock slots">
+            <button data-slot="0"><span>1</span></button><button data-slot="1"><span>2</span></button><button data-slot="2"><span>3</span></button><button data-slot="3"><span>4</span></button>
+          </div>
+          <div id="unlock-reveal" class="unlock-reveal" hidden><div class="sparkles" aria-hidden="true"></div><strong>You are one step closer to Paddington’s surprise…<br><small>The little box stays closed until next time.</small></strong></div>
+        </div>
+        <div id="chest-clues" class="clue-grid compact"></div>
+        <p id="chest-hint" class="chest-hint" aria-live="polite">Choose one of the four clues.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="box-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card box-lesson"><button class="modal-close" aria-label="Close">×</button><span class="eyebrow">Mystery Box Opened</span><h2 id="modal-title"></h2><p id="match-instruction" class="match-instruction">Choose a picture, then choose its matching word.</p><div id="match-board" class="match-board"><div id="modal-pictures" class="picture-list"></div><div id="modal-items" class="item-list"></div></div><div id="match-status" class="match-status" aria-live="polite"></div><div id="modal-prompts" class="prompt-list" hidden></div></div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
